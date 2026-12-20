@@ -1,0 +1,17 @@
+{
+  "solution": {
+    "path": "EstSign.sln",
+    "projects": [
+      "src\\EstSign.Cli\\EstSign.Cli.csproj",
+      "src\\EstSign.Core\\EstSign.Core.csproj",
+      "src\\EstSign.MobileId\\EstSign.MobileId.csproj",
+      "src\\EstSign.Siva\\EstSign.Siva.csproj",
+      "src\\EstSign.SmartId\\EstSign.SmartId.csproj",
+      "tests\\EstSign.Cli.Tests\\EstSign.Cli.Tests.csproj",
+      "tests\\EstSign.Core.Tests\\EstSign.Core.Tests.csproj",
+      "tests\\EstSign.MobileId.Tests\\EstSign.MobileId.Tests.csproj",
+      "tests\\EstSign.Siva.Tests\\EstSign.Siva.Tests.csproj",
+      "tests\\EstSign.SmartId.Tests\\EstSign.SmartId.Tests.csproj"
+    ]
+  }
+}

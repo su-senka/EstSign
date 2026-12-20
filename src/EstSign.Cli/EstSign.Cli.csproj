@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <!-- Shared settings live in Directory.Build.props. -->
+        <OutputType>Exe</OutputType>
+        <RootNamespace>EstSign.Cli</RootNamespace>
+        <AssemblyName>estsign</AssemblyName>
+
+        <!-- Sample, not a package. It's here so docs/cli.md can be run as written. -->
+        <IsPackable>false</IsPackable>
+
+        <!-- This is the project we AOT-publish, since it roots the Cryptography.Xml
+             canonicalization types through EstSign.Core. -->
+        <IsAotCompatible>true</IsAotCompatible>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <!-- All four packages: Core signs and validates, SmartId/MobileId sign, Siva gives the
+             trust verdict Core can't. -->
+        <ProjectReference Include="../EstSign.Core/EstSign.Core.csproj" />
+        <ProjectReference Include="../EstSign.MobileId/EstSign.MobileId.csproj" />
+        <ProjectReference Include="../EstSign.Siva/EstSign.Siva.csproj" />
+        <ProjectReference Include="../EstSign.SmartId/EstSign.SmartId.csproj" />
+    </ItemGroup>
+
+</Project>

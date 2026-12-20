@@ -1,0 +1,59 @@
+name: PR
+
+on:
+  pull_request:
+  # Default branch is master, not main.
+  push:
+    branches: [master]
+
+# Build and offline tests on all three OSes. Nothing here talks to SiVa or SK's services, that's
+# the nightly. Only restore touches the network.
+jobs:
+  build-and-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # SourceLink wants full history
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Restore
+        run: dotnet restore EstSign.CI.slnf
+
+      # `dotnet list package --vulnerable` can't take a .slnf ("Parameter xml cannot be null"),
+      # so this globs src/ and tests/ and runs it per project. That way new projects get scanned
+      # without anyone remembering to add them.
+      - name: Check for vulnerable packages (direct + transitive)
+        shell: bash
+        run: |
+          set -o pipefail
+          for proj in $(find src tests -name '*.csproj' | sort); do
+            # IntegrationTests isn't in the slnf, so it needs its own restore or list fails with
+            # "No assets file found".
+            dotnet restore "$proj" >/dev/null
+            dotnet list "$proj" package --vulnerable --include-transitive | tee -a vulnerable-packages.txt
+          done
+          if grep -q "has the following vulnerable packages" vulnerable-packages.txt; then
+            echo "::error::Vulnerable package(s) detected, see output above. Pin a patched version in Directory.Packages.props."
+            exit 1
+          fi
+
+      - name: Build
+        run: dotnet build EstSign.CI.slnf --configuration Release --no-restore
+
+      - name: Test
+        run: dotnet test EstSign.CI.slnf --configuration Release --no-build --logger "console;verbosity=normal" --logger "trx;LogFileName=test-results.trx"
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results-${{ matrix.os }}
+          path: '**/test-results.trx'

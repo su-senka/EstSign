@@ -1,0 +1,96 @@
+name: Nightly
+
+on:
+  schedule:
+    - cron: '17 2 * * *' # off the hour on purpose
+  workflow_dispatch: {}
+
+# Everything the PR workflow skips: a local SiVa built from a pinned tag, and SK's demo
+# Smart-ID/Mobile-ID/TSA/OCSP. The demo calls use SK's public test credentials, but they still
+# only run when the SK_DEMO_OPT_IN secret is set, so forks skip instead of going red.
+#
+# The tests decide whether to skip (IntegrationFact, SkDemoFact, EndToEndFact), not job-level
+# `if:`s, so skips show up in the test output.
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - run: dotnet test EstSign.CI.slnf --configuration Release
+
+  siva:
+    runs-on: ubuntu-latest
+    # Only job with both SiVa and SK demo up, so the EndToEndFact tests run here. Comes from
+    # the secret, not a hardcoded 1, so forks still skip them.
+    env:
+      SK_DEMO_OPT_IN: ${{ secrets.SK_DEMO_OPT_IN }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      # SiVa fetches the test LOTL from open-eid.github.io on startup. If that fails it still
+      # reports healthy but can't build chains, and every fixture drops to INDETERMINATE. Retrying the
+      # tests alone doesn't help, so the whole build/start/test cycle is retried. See docs/testing.md.
+      - name: Build, start local SiVa (release-3.10.3, TEST mode), and run integration tests, with retry
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          attempt_validation() {
+            docker rm -f estsign-siva >/dev/null 2>&1 || true
+            ./scripts/siva-up.sh
+
+            local result=0
+            SIVA_OPT_IN=1 dotnet test tests/EstSign.IntegrationTests/EstSign.IntegrationTests.csproj --configuration Release || result=$?
+
+            docker stop estsign-siva >/dev/null && docker rm estsign-siva >/dev/null
+            return $result
+          }
+
+          for backoff in 10 30 60; do
+            if attempt_validation; then
+              echo "Integration tests passed against local SiVa."
+              exit 0
+            fi
+            echo "Validation attempt failed, retrying in ${backoff}s..."
+            sleep "$backoff"
+          done
+
+          # Last try, this one is allowed to fail the job.
+          attempt_validation
+
+  sk-demo-services:
+    runs-on: ubuntu-latest
+    # Runs after siva, not alongside it. Both jobs sign with the same public Smart-ID demo
+    # account, which only serves one session at a time. The second session never gets approved and
+    # SK answers TIMEOUT after ~2 min. Mobile-ID doesn't have this problem.
+    #
+    # `if: always()` so we still find out whether SK is up when the SiVa build breaks.
+    needs: siva
+    if: always()
+    # Skipping is up to SkDemoFact. A job-level `if:` can't read `secrets`.
+    env:
+      SK_DEMO_OPT_IN: ${{ secrets.SK_DEMO_OPT_IN }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      # OCSP, TSA, Smart-ID and Mobile-ID against SK's demo endpoints through the shipped
+      # clients. The SiVa tests in the same project skip themselves here (no SIVA_OPT_IN), so no
+      # filter needed.
+      - name: SK demo services (OCSP, RFC 3161 timestamp, Smart-ID, Mobile-ID) through the shipped clients
+        run: dotnet test tests/EstSign.IntegrationTests/EstSign.IntegrationTests.csproj --configuration Release

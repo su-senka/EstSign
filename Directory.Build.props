@@ -1,0 +1,51 @@
+<Project>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <!-- NU1901-NU1904 stay errors on purpose. The nightly has no vulnerability scan of its own,
+         so a failed restore is how a new advisory against an unchanged master shows up. -->
+  </PropertyGroup>
+
+  <!-- Package metadata for the four shipping packages. Keep Version explicit: the SDK default is
+       1.0.0 and pack won't warn, and a version pushed to nuget.org can't be reused. -->
+  <PropertyGroup>
+    <Version>0.1.0</Version>
+    <Authors>su-senka</Authors>
+    <Copyright>Copyright (c) 2026 su-senka</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/su-senka/EstSign</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/su-senka/EstSign</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <!-- No baseline yet, so this only checks package shape for now. Once 0.1.0 is out, set
+         PackageValidationBaselineVersion to catch breaking changes. -->
+    <EnablePackageValidation>true</EnablePackageValidation>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Same README in all four packages. PackageReadmeFile only names it, Pack="true" is what
+         puts it in the nupkg. -->
+    <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+
+  <!-- Deterministic builds and symbols. SourceLink is built into the SDK, no package needed. -->
+  <PropertyGroup>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+
+</Project>

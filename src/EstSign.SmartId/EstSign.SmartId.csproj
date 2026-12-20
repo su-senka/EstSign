@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <!-- Shared settings live in Directory.Build.props. -->
+        <RootNamespace>EstSign.SmartId</RootNamespace>
+        <AssemblyName>EstSign.SmartId</AssemblyName>
+        <!-- Keeps the trim/AOT analyzers on, so reflection breaks the build here instead of
+             somebody's AOT publish. -->
+        <IsAotCompatible>true</IsAotCompatible>
+        <Description>Smart-ID signing for EstSign.NET: certificate choice, signature session with long polling, verification code and typed end results. Implements IDigestSigner, so a container is signed through Smart-ID exactly as it is through a local key.</Description>
+        <PackageTags>estonia;eid;smart-id;smartid;digital-signature;asice;xades;esteid</PackageTags>
+        <!-- Per project, not in Directory.Build.props, or every public test class would need doc
+             comments too (CS1591 is an error here). -->
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <!-- Only needs Core for IDigestSigner. Core must never reference this back. -->
+        <ProjectReference Include="../EstSign.Core/EstSign.Core.csproj" />
+    </ItemGroup>
+
+</Project>

@@ -1,0 +1,54 @@
+name: Release
+
+# Push a tag like v0.1.0 to publish. The tag has to match <Version> in Directory.Build.props.
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write  # create the GitHub release
+      id-token: write  # OIDC token for nuget.org Trusted Publishing
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # SourceLink wants full history
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Check the tag matches the version
+        shell: bash
+        run: |
+          version=$(sed -n 's|.*<Version>\(.*\)</Version>.*|\1|p' Directory.Build.props)
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME doesn't match <Version>$version</Version>"
+            exit 1
+          fi
+
+      - name: Build and test
+        run: |
+          dotnet build EstSign.CI.slnf -c Release
+          dotnet test EstSign.CI.slnf -c Release --no-build
+
+      - name: Pack
+        run: dotnet pack EstSign.CI.slnf -c Release --no-build -o out -p:ContinuousIntegrationBuild=true
+
+      # The key it returns lasts an hour, so get it right before pushing.
+      - name: NuGet login
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ secrets.NUGET_USER }} # nuget.org username, not the email
+
+      # Pushes the matching .snupkg files too. --skip-duplicate makes a re-run safe.
+      - name: Push to nuget.org
+        run: dotnet nuget push "out/*.nupkg" --api-key ${{ steps.login.outputs.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
+
+      - name: GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" out/*.nupkg --title "$GITHUB_REF_NAME" --notes "See [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/master/CHANGELOG.md)."

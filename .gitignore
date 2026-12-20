@@ -1,0 +1,18 @@
+# Build output
+bin/
+obj/
+artifacts/
+TestResults/
+*.user
+
+# IDEs
+.vs/
+.idea/
+riderModule.iml
+/_ReSharper.Caches/
+
+# OS
+.DS_Store
+
+# NuGet
+/packages/

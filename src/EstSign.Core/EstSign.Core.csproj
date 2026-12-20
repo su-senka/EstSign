@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <!-- Shared settings live in Directory.Build.props. -->
+        <RootNamespace>EstSign.Core</RootNamespace>
+        <AssemblyName>EstSign.Core</AssemblyName>
+        <!-- Keeps the trim/AOT analyzers on, so reflection breaks the build here instead of
+             somebody's AOT publish. -->
+        <IsAotCompatible>true</IsAotCompatible>
+        <Description>Create, sign and validate Estonian ASiC-E containers with XAdES Baseline LT signatures, in pure managed .NET with no native dependencies. Container read/write, XAdES build and parse, two-phase signing for stateless servers, RFC 3161 timestamping, OCSP and offline validation.</Description>
+        <PackageTags>estonia;eid;asice;asic-e;xades;digital-signature;esteid;ocsp;rfc3161;timestamp</PackageTags>
+        <!-- Per project, not in Directory.Build.props, or every public test class would need doc
+             comments too (CS1591 is an error here). -->
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="System.Security.Cryptography.Xml" />
+        <PackageReference Include="System.Security.Cryptography.Pkcs" />
+    </ItemGroup>
+
+    <!-- Checks the public API against PublicAPI.*.txt. The package adds those files as
+         AdditionalFiles itself, adding them here too gives a duplicate file warning. -->
+    <ItemGroup>
+        <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" PrivateAssets="all" />
+    </ItemGroup>
+
+</Project>

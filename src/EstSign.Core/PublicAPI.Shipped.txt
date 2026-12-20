@@ -1,0 +1,259 @@
+#nullable enable
+EstSign.Core.AsiceContainer
+EstSign.Core.AsiceContainer.AddDataFile(string! name, System.IO.Stream! content, string! mimeType) -> void
+EstSign.Core.AsiceContainer.DataFiles.get -> System.Collections.Generic.IReadOnlyList<EstSign.Core.DataFile!>!
+EstSign.Core.AsiceContainer.Save(System.IO.Stream! stream) -> void
+EstSign.Core.AsiceContainer.SignAsync(EstSign.Core.Signing.IDigestSigner! signer, EstSign.Core.Signing.SignatureOptions? options = null, EstSign.Core.Timestamping.ITimestampClient? timestampClient = null, EstSign.Core.Ocsp.IOcspClient? ocspClient = null, System.Security.Cryptography.X509Certificates.X509Certificate2? issuerCertificate = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+EstSign.Core.AsiceContainer.Signatures.get -> System.Collections.Generic.IReadOnlyList<EstSign.Core.ContainerSignature!>!
+EstSign.Core.AsiceFormatException
+EstSign.Core.AsiceFormatException.AsiceFormatException(string! message) -> void
+EstSign.Core.ContainerAlreadySignedException
+EstSign.Core.ContainerAlreadySignedException.ContainerAlreadySignedException(string! message) -> void
+EstSign.Core.ContainerSignature
+EstSign.Core.ContainerSignature.CertificateValues.get -> System.Collections.Generic.IReadOnlyList<byte[]!>!
+EstSign.Core.ContainerSignature.OcspResponses.get -> System.Collections.Generic.IReadOnlyList<byte[]!>!
+EstSign.Core.ContainerSignature.SignatureId.get -> string!
+EstSign.Core.ContainerSignature.SignatureMethod.get -> string!
+EstSign.Core.ContainerSignature.SignatureTimestamp.get -> byte[]?
+EstSign.Core.ContainerSignature.SignerCertificate.get -> System.Security.Cryptography.X509Certificates.X509Certificate2!
+EstSign.Core.ContainerSignature.SigningTime.get -> System.DateTimeOffset
+EstSign.Core.ContainerSignature.VerifySignatureValue() -> bool
+EstSign.Core.DataFile
+EstSign.Core.DataFile.DataFile(string! Name, string! MimeType) -> void
+EstSign.Core.DataFile.MimeType.get -> string!
+EstSign.Core.DataFile.MimeType.init -> void
+EstSign.Core.DataFile.Name.get -> string!
+EstSign.Core.DataFile.Name.init -> void
+EstSign.Core.DuplicateEntryNameException
+EstSign.Core.DuplicateEntryNameException.DuplicateEntryNameException(string! message) -> void
+EstSign.Core.EstSignException
+EstSign.Core.EstSignException.EstSignException(string! message) -> void
+EstSign.Core.InvalidDataFileNameException
+EstSign.Core.InvalidDataFileNameException.InvalidDataFileNameException(string! message) -> void
+EstSign.Core.MimetypeCompressedException
+EstSign.Core.MimetypeCompressedException.MimetypeCompressedException(string! message) -> void
+EstSign.Core.MimetypeNotFirstEntryException
+EstSign.Core.MimetypeNotFirstEntryException.MimetypeNotFirstEntryException(string! message) -> void
+EstSign.Core.MissingXadesElementException
+EstSign.Core.MissingXadesElementException.MissingXadesElementException(string! message) -> void
+EstSign.Core.NonSeekableStreamException
+EstSign.Core.NonSeekableStreamException.NonSeekableStreamException(string! message) -> void
+EstSign.Core.NonceComparer
+EstSign.Core.Ocsp.IOcspClient
+EstSign.Core.Ocsp.IOcspClient.CheckAsync(System.Security.Cryptography.X509Certificates.X509Certificate2! certificate, System.Security.Cryptography.X509Certificates.X509Certificate2! issuer, string? responderUrl = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<EstSign.Core.Ocsp.OcspResponse!>!
+EstSign.Core.Ocsp.OcspCertId
+EstSign.Core.Ocsp.OcspCertId.HashAlgorithmOid.get -> string!
+EstSign.Core.Ocsp.OcspCertId.HashAlgorithmOid.init -> void
+EstSign.Core.Ocsp.OcspCertId.IssuerKeyHash.get -> byte[]!
+EstSign.Core.Ocsp.OcspCertId.IssuerKeyHash.init -> void
+EstSign.Core.Ocsp.OcspCertId.IssuerNameHash.get -> byte[]!
+EstSign.Core.Ocsp.OcspCertId.IssuerNameHash.init -> void
+EstSign.Core.Ocsp.OcspCertId.OcspCertId(string! HashAlgorithmOid, byte[]! IssuerNameHash, byte[]! IssuerKeyHash, System.Numerics.BigInteger SerialNumber) -> void
+EstSign.Core.Ocsp.OcspCertId.SerialNumber.get -> System.Numerics.BigInteger
+EstSign.Core.Ocsp.OcspCertId.SerialNumber.init -> void
+EstSign.Core.Ocsp.OcspCertificateStatus
+EstSign.Core.Ocsp.OcspCertificateStatus.Good = 0 -> EstSign.Core.Ocsp.OcspCertificateStatus
+EstSign.Core.Ocsp.OcspCertificateStatus.Revoked = 1 -> EstSign.Core.Ocsp.OcspCertificateStatus
+EstSign.Core.Ocsp.OcspCertificateStatus.Unknown = 2 -> EstSign.Core.Ocsp.OcspCertificateStatus
+EstSign.Core.Ocsp.OcspClient
+EstSign.Core.Ocsp.OcspClient.CheckAsync(System.Security.Cryptography.X509Certificates.X509Certificate2! certificate, System.Security.Cryptography.X509Certificates.X509Certificate2! issuer, string? responderUrl = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<EstSign.Core.Ocsp.OcspResponse!>!
+EstSign.Core.Ocsp.OcspClient.OcspClient(System.Net.Http.HttpClient! httpClient) -> void
+EstSign.Core.Ocsp.OcspException
+EstSign.Core.Ocsp.OcspException.OcspException(string! message) -> void
+EstSign.Core.Ocsp.OcspException.OcspException(string! message, System.Exception! innerException) -> void
+EstSign.Core.Ocsp.OcspResponse
+EstSign.Core.Ocsp.OcspResponse.CertId.get -> EstSign.Core.Ocsp.OcspCertId?
+EstSign.Core.Ocsp.OcspResponse.CertId.init -> void
+EstSign.Core.Ocsp.OcspResponse.OcspResponse(EstSign.Core.Ocsp.OcspCertificateStatus Status, System.DateTimeOffset ProducedAt, System.Security.Cryptography.X509Certificates.X509Certificate2! ResponderCertificate, byte[]! RawResponse) -> void
+EstSign.Core.Ocsp.OcspResponse.ProducedAt.get -> System.DateTimeOffset
+EstSign.Core.Ocsp.OcspResponse.ProducedAt.init -> void
+EstSign.Core.Ocsp.OcspResponse.RawResponse.get -> byte[]!
+EstSign.Core.Ocsp.OcspResponse.RawResponse.init -> void
+EstSign.Core.Ocsp.OcspResponse.ResponderCertificate.get -> System.Security.Cryptography.X509Certificates.X509Certificate2!
+EstSign.Core.Ocsp.OcspResponse.ResponderCertificate.init -> void
+EstSign.Core.Ocsp.OcspResponse.Status.get -> EstSign.Core.Ocsp.OcspCertificateStatus
+EstSign.Core.Ocsp.OcspResponse.Status.init -> void
+EstSign.Core.Signing.CertificateHasNoPrivateKeyException
+EstSign.Core.Signing.CertificateHasNoPrivateKeyException.CertificateHasNoPrivateKeyException(string! message) -> void
+EstSign.Core.Signing.IDigestSigner
+EstSign.Core.Signing.IDigestSigner.Certificate.get -> System.Security.Cryptography.X509Certificates.X509Certificate2!
+EstSign.Core.Signing.IDigestSigner.SignDigestAsync(byte[]! digest, string! digestAlgorithm, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<byte[]!>!
+EstSign.Core.Signing.PendingSignature
+EstSign.Core.Signing.PendingSignature.DigestAlgorithm.get -> string!
+EstSign.Core.Signing.PendingSignature.DigestToSign.get -> byte[]!
+EstSign.Core.Signing.PendingSignature.SignatureAlgorithm.get -> string!
+EstSign.Core.Signing.PendingSignature.ToJson() -> string!
+EstSign.Core.Signing.PendingSignature.UnsignedSignatureXml.get -> byte[]!
+EstSign.Core.Signing.ProductionPlace
+EstSign.Core.Signing.ProductionPlace.City.get -> string?
+EstSign.Core.Signing.ProductionPlace.City.init -> void
+EstSign.Core.Signing.ProductionPlace.CountryName.get -> string?
+EstSign.Core.Signing.ProductionPlace.CountryName.init -> void
+EstSign.Core.Signing.ProductionPlace.PostalCode.get -> string?
+EstSign.Core.Signing.ProductionPlace.PostalCode.init -> void
+EstSign.Core.Signing.ProductionPlace.ProductionPlace(string? City = null, string? StateOrProvince = null, string? PostalCode = null, string? CountryName = null) -> void
+EstSign.Core.Signing.ProductionPlace.StateOrProvince.get -> string?
+EstSign.Core.Signing.ProductionPlace.StateOrProvince.init -> void
+EstSign.Core.Signing.SignatureBuilder
+EstSign.Core.Signing.SignatureOptions
+EstSign.Core.Signing.SignatureOptions.ProductionPlace.get -> EstSign.Core.Signing.ProductionPlace?
+EstSign.Core.Signing.SignatureOptions.ProductionPlace.init -> void
+EstSign.Core.Signing.SignatureOptions.ResolvedSigningTime.get -> System.DateTimeOffset
+EstSign.Core.Signing.SignatureOptions.SignatureOptions(System.DateTimeOffset? SigningTime = null, System.Collections.Generic.IReadOnlyList<string!>? SignerRoles = null, EstSign.Core.Signing.ProductionPlace? ProductionPlace = null) -> void
+EstSign.Core.Signing.SignatureOptions.SignerRoles.get -> System.Collections.Generic.IReadOnlyList<string!>?
+EstSign.Core.Signing.SignatureOptions.SignerRoles.init -> void
+EstSign.Core.Signing.SignatureOptions.SigningTime.get -> System.DateTimeOffset?
+EstSign.Core.Signing.SignatureOptions.SigningTime.init -> void
+EstSign.Core.Signing.SignatureVerificationFailedException
+EstSign.Core.Signing.SignatureVerificationFailedException.SignatureVerificationFailedException(string! message) -> void
+EstSign.Core.Signing.X509DigestSigner
+EstSign.Core.Signing.X509DigestSigner.Certificate.get -> System.Security.Cryptography.X509Certificates.X509Certificate2!
+EstSign.Core.Signing.X509DigestSigner.SignDigestAsync(byte[]! digest, string! digestAlgorithm, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<byte[]!>!
+EstSign.Core.Signing.X509DigestSigner.X509DigestSigner(System.Security.Cryptography.X509Certificates.X509Certificate2! certificate) -> void
+EstSign.Core.Timestamping.ITimestampClient
+EstSign.Core.Timestamping.ITimestampClient.GetTimestampAsync(byte[]! digest, System.Security.Cryptography.HashAlgorithmName hashAlgorithm, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<EstSign.Core.Timestamping.TimestampResult!>!
+EstSign.Core.Timestamping.Rfc3161TimestampClient
+EstSign.Core.Timestamping.Rfc3161TimestampClient.GetTimestampAsync(byte[]! digest, System.Security.Cryptography.HashAlgorithmName hashAlgorithm, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<EstSign.Core.Timestamping.TimestampResult!>!
+EstSign.Core.Timestamping.Rfc3161TimestampClient.Rfc3161TimestampClient(System.Net.Http.HttpClient! httpClient, string? tsaUrl = null) -> void
+EstSign.Core.Timestamping.TimestampException
+EstSign.Core.Timestamping.TimestampException.TimestampException(string! message) -> void
+EstSign.Core.Timestamping.TimestampException.TimestampException(string! message, System.Exception! innerException) -> void
+EstSign.Core.Timestamping.TimestampResult
+EstSign.Core.Timestamping.TimestampResult.RawToken.get -> byte[]!
+EstSign.Core.Timestamping.TimestampResult.RawToken.init -> void
+EstSign.Core.Timestamping.TimestampResult.TimestampResult(System.Security.Cryptography.Pkcs.Rfc3161TimestampToken! Token, byte[]! RawToken) -> void
+EstSign.Core.Timestamping.TimestampResult.Token.get -> System.Security.Cryptography.Pkcs.Rfc3161TimestampToken!
+EstSign.Core.Timestamping.TimestampResult.Token.init -> void
+EstSign.Core.UnsupportedSignatureAlgorithmException
+EstSign.Core.UnsupportedSignatureAlgorithmException.UnsupportedSignatureAlgorithmException(string! message) -> void
+EstSign.Core.Validation.ContainerValidator
+EstSign.Core.Validation.SignatureFormats
+EstSign.Core.Validation.SignatureValidationResult
+EstSign.Core.Validation.SignatureValidationResult.Errors.get -> System.Collections.Generic.IReadOnlyList<string!>!
+EstSign.Core.Validation.SignatureValidationResult.Errors.init -> void
+EstSign.Core.Validation.SignatureValidationResult.Indication.get -> string!
+EstSign.Core.Validation.SignatureValidationResult.Indication.init -> void
+EstSign.Core.Validation.SignatureValidationResult.OcspTime.get -> System.DateTimeOffset?
+EstSign.Core.Validation.SignatureValidationResult.OcspTime.init -> void
+EstSign.Core.Validation.SignatureValidationResult.SignatureFormat.get -> string?
+EstSign.Core.Validation.SignatureValidationResult.SignatureFormat.init -> void
+EstSign.Core.Validation.SignatureValidationResult.SignatureId.get -> string!
+EstSign.Core.Validation.SignatureValidationResult.SignatureId.init -> void
+EstSign.Core.Validation.SignatureValidationResult.SignatureValidationResult(string! SignatureId, string! Indication, string? SubIndication, string? SignatureFormat, string? SignedBy, System.DateTimeOffset? SigningTime, System.DateTimeOffset? TimestampTime, System.DateTimeOffset? OcspTime, System.Collections.Generic.IReadOnlyList<string!>! Errors, System.Collections.Generic.IReadOnlyList<string!>! Warnings) -> void
+EstSign.Core.Validation.SignatureValidationResult.SignedBy.get -> string?
+EstSign.Core.Validation.SignatureValidationResult.SignedBy.init -> void
+EstSign.Core.Validation.SignatureValidationResult.SigningTime.get -> System.DateTimeOffset?
+EstSign.Core.Validation.SignatureValidationResult.SigningTime.init -> void
+EstSign.Core.Validation.SignatureValidationResult.SubIndication.get -> string?
+EstSign.Core.Validation.SignatureValidationResult.SubIndication.init -> void
+EstSign.Core.Validation.SignatureValidationResult.TimestampTime.get -> System.DateTimeOffset?
+EstSign.Core.Validation.SignatureValidationResult.TimestampTime.init -> void
+EstSign.Core.Validation.SignatureValidationResult.Warnings.get -> System.Collections.Generic.IReadOnlyList<string!>!
+EstSign.Core.Validation.SignatureValidationResult.Warnings.init -> void
+EstSign.Core.Validation.ValidationIndications
+EstSign.Core.Validation.ValidationReport
+EstSign.Core.Validation.ValidationReport.AllSignaturesValid.get -> bool
+EstSign.Core.Validation.ValidationReport.ContainerErrors.get -> System.Collections.Generic.IReadOnlyList<string!>!
+EstSign.Core.Validation.ValidationReport.ContainerErrors.init -> void
+EstSign.Core.Validation.ValidationReport.ContainerWarnings.get -> System.Collections.Generic.IReadOnlyList<string!>!
+EstSign.Core.Validation.ValidationReport.ContainerWarnings.init -> void
+EstSign.Core.Validation.ValidationReport.Signatures.get -> System.Collections.Generic.IReadOnlyList<EstSign.Core.Validation.SignatureValidationResult!>!
+EstSign.Core.Validation.ValidationReport.Signatures.init -> void
+EstSign.Core.Validation.ValidationReport.ToSummaryString() -> string!
+EstSign.Core.Validation.ValidationReport.ValidationReport(System.Collections.Generic.IReadOnlyList<EstSign.Core.Validation.SignatureValidationResult!>! Signatures, System.Collections.Generic.IReadOnlyList<string!>! ContainerErrors, System.Collections.Generic.IReadOnlyList<string!>! ContainerWarnings) -> void
+EstSign.Core.Validation.ValidationSubIndications
+EstSign.Core.XadesFormatException
+EstSign.Core.XadesFormatException.XadesFormatException(string! message) -> void
+const EstSign.Core.Ocsp.OcspClient.DemoAiaResponderUrl = "http://aia.demo.sk.ee/esteid2018" -> string!
+const EstSign.Core.Timestamping.Rfc3161TimestampClient.DemoTsaUrl = "http://tsa.demo.sk.ee/tsa" -> string!
+const EstSign.Core.Validation.SignatureFormats.BaselineB = "XAdES_BASELINE_B" -> string!
+const EstSign.Core.Validation.SignatureFormats.BaselineLt = "XAdES_BASELINE_LT" -> string!
+const EstSign.Core.Validation.SignatureFormats.BaselineLtTm = "XAdES_BASELINE_LT_TM" -> string!
+const EstSign.Core.Validation.SignatureFormats.BaselineT = "XAdES_BASELINE_T" -> string!
+const EstSign.Core.Validation.ValidationIndications.Indeterminate = "INDETERMINATE" -> string!
+const EstSign.Core.Validation.ValidationIndications.TotalFailed = "TOTAL-FAILED" -> string!
+const EstSign.Core.Validation.ValidationIndications.TotalPassed = "TOTAL-PASSED" -> string!
+const EstSign.Core.Validation.ValidationSubIndications.CryptoConstraintsFailureNoPoe = "CRYPTO_CONSTRAINTS_FAILURE_NO_POE" -> string!
+const EstSign.Core.Validation.ValidationSubIndications.FormatFailure = "FORMAT_FAILURE" -> string!
+const EstSign.Core.Validation.ValidationSubIndications.HashFailure = "HASH_FAILURE" -> string!
+const EstSign.Core.Validation.ValidationSubIndications.NoCertificateChainFound = "NO_CERTIFICATE_CHAIN_FOUND" -> string!
+const EstSign.Core.Validation.ValidationSubIndications.Revoked = "REVOKED" -> string!
+const EstSign.Core.Validation.ValidationSubIndications.SigCryptoFailure = "SIG_CRYPTO_FAILURE" -> string!
+const EstSign.Core.Validation.ValidationSubIndications.SignedDataNotFound = "SIGNED_DATA_NOT_FOUND" -> string!
+const EstSign.Core.Validation.ValidationSubIndications.TryLater = "TRY_LATER" -> string!
+static EstSign.Core.AsiceContainer.Create() -> EstSign.Core.AsiceContainer!
+static EstSign.Core.AsiceContainer.Open(System.IO.Stream! stream) -> EstSign.Core.AsiceContainer!
+static EstSign.Core.NonceComparer.NoncesEqual(System.ReadOnlySpan<byte> requested, System.ReadOnlySpan<byte> received) -> bool
+static EstSign.Core.Ocsp.OcspCertId.ForCertificate(System.Security.Cryptography.X509Certificates.X509Certificate2! certificate, System.Security.Cryptography.X509Certificates.X509Certificate2! issuer, string! hashAlgorithmOid) -> EstSign.Core.Ocsp.OcspCertId!
+static EstSign.Core.Ocsp.OcspClient.ParseAndVerify(byte[]! responseBytes) -> EstSign.Core.Ocsp.OcspResponse!
+static EstSign.Core.Ocsp.OcspClient.ParseAndVerify(byte[]! responseBytes, byte[]! expectedNonce) -> EstSign.Core.Ocsp.OcspResponse!
+static EstSign.Core.Signing.PendingSignature.FromJson(string! json) -> EstSign.Core.Signing.PendingSignature!
+static EstSign.Core.Signing.SignatureBuilder.FinalizeAsync(EstSign.Core.Signing.PendingSignature! pending, byte[]! signatureValue, EstSign.Core.Timestamping.ITimestampClient? timestampClient = null, EstSign.Core.Ocsp.IOcspClient? ocspClient = null, System.Security.Cryptography.X509Certificates.X509Certificate2? issuerCertificate = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<byte[]!>!
+static EstSign.Core.Signing.SignatureBuilder.Prepare(EstSign.Core.AsiceContainer! container, System.Security.Cryptography.X509Certificates.X509Certificate2! signerCertificate, EstSign.Core.Signing.SignatureOptions? options = null) -> EstSign.Core.Signing.PendingSignature!
+static EstSign.Core.Validation.ContainerValidator.Describe(EstSign.Core.AsiceContainer! container) -> string!
+static EstSign.Core.Validation.ContainerValidator.Validate(EstSign.Core.AsiceContainer! container) -> EstSign.Core.Validation.ValidationReport!
+static EstSign.Core.Validation.ContainerValidator.Validate(System.IO.Stream! containerStream) -> EstSign.Core.Validation.ValidationReport!
+EstSign.Core.DataFile.<Clone>$() -> EstSign.Core.DataFile!
+EstSign.Core.DataFile.Deconstruct(out string! Name, out string! MimeType) -> void
+EstSign.Core.DataFile.Equals(EstSign.Core.DataFile? other) -> bool
+EstSign.Core.Ocsp.OcspCertId.<Clone>$() -> EstSign.Core.Ocsp.OcspCertId!
+EstSign.Core.Ocsp.OcspCertId.Deconstruct(out string! HashAlgorithmOid, out byte[]! IssuerNameHash, out byte[]! IssuerKeyHash, out System.Numerics.BigInteger SerialNumber) -> void
+EstSign.Core.Ocsp.OcspCertId.Equals(EstSign.Core.Ocsp.OcspCertId? other) -> bool
+EstSign.Core.Ocsp.OcspResponse.<Clone>$() -> EstSign.Core.Ocsp.OcspResponse!
+EstSign.Core.Ocsp.OcspResponse.Deconstruct(out EstSign.Core.Ocsp.OcspCertificateStatus Status, out System.DateTimeOffset ProducedAt, out System.Security.Cryptography.X509Certificates.X509Certificate2! ResponderCertificate, out byte[]! RawResponse) -> void
+EstSign.Core.Ocsp.OcspResponse.Equals(EstSign.Core.Ocsp.OcspResponse? other) -> bool
+EstSign.Core.Signing.ProductionPlace.<Clone>$() -> EstSign.Core.Signing.ProductionPlace!
+EstSign.Core.Signing.ProductionPlace.Deconstruct(out string? City, out string? StateOrProvince, out string? PostalCode, out string? CountryName) -> void
+EstSign.Core.Signing.ProductionPlace.Equals(EstSign.Core.Signing.ProductionPlace? other) -> bool
+EstSign.Core.Signing.SignatureOptions.<Clone>$() -> EstSign.Core.Signing.SignatureOptions!
+EstSign.Core.Signing.SignatureOptions.Deconstruct(out System.DateTimeOffset? SigningTime, out System.Collections.Generic.IReadOnlyList<string!>? SignerRoles, out EstSign.Core.Signing.ProductionPlace? ProductionPlace) -> void
+EstSign.Core.Signing.SignatureOptions.Equals(EstSign.Core.Signing.SignatureOptions? other) -> bool
+EstSign.Core.Timestamping.TimestampResult.<Clone>$() -> EstSign.Core.Timestamping.TimestampResult!
+EstSign.Core.Timestamping.TimestampResult.Deconstruct(out System.Security.Cryptography.Pkcs.Rfc3161TimestampToken! Token, out byte[]! RawToken) -> void
+EstSign.Core.Timestamping.TimestampResult.Equals(EstSign.Core.Timestamping.TimestampResult? other) -> bool
+EstSign.Core.Validation.SignatureValidationResult.<Clone>$() -> EstSign.Core.Validation.SignatureValidationResult!
+EstSign.Core.Validation.SignatureValidationResult.Deconstruct(out string! SignatureId, out string! Indication, out string? SubIndication, out string? SignatureFormat, out string? SignedBy, out System.DateTimeOffset? SigningTime, out System.DateTimeOffset? TimestampTime, out System.DateTimeOffset? OcspTime, out System.Collections.Generic.IReadOnlyList<string!>! Errors, out System.Collections.Generic.IReadOnlyList<string!>! Warnings) -> void
+EstSign.Core.Validation.SignatureValidationResult.Equals(EstSign.Core.Validation.SignatureValidationResult? other) -> bool
+EstSign.Core.Validation.ValidationReport.<Clone>$() -> EstSign.Core.Validation.ValidationReport!
+EstSign.Core.Validation.ValidationReport.Deconstruct(out System.Collections.Generic.IReadOnlyList<EstSign.Core.Validation.SignatureValidationResult!>! Signatures, out System.Collections.Generic.IReadOnlyList<string!>! ContainerErrors, out System.Collections.Generic.IReadOnlyList<string!>! ContainerWarnings) -> void
+EstSign.Core.Validation.ValidationReport.Equals(EstSign.Core.Validation.ValidationReport? other) -> bool
+override EstSign.Core.DataFile.Equals(object? obj) -> bool
+override EstSign.Core.DataFile.GetHashCode() -> int
+override EstSign.Core.DataFile.ToString() -> string!
+override EstSign.Core.Ocsp.OcspCertId.Equals(object? obj) -> bool
+override EstSign.Core.Ocsp.OcspCertId.GetHashCode() -> int
+override EstSign.Core.Ocsp.OcspCertId.ToString() -> string!
+override EstSign.Core.Ocsp.OcspResponse.Equals(object? obj) -> bool
+override EstSign.Core.Ocsp.OcspResponse.GetHashCode() -> int
+override EstSign.Core.Ocsp.OcspResponse.ToString() -> string!
+override EstSign.Core.Signing.ProductionPlace.Equals(object? obj) -> bool
+override EstSign.Core.Signing.ProductionPlace.GetHashCode() -> int
+override EstSign.Core.Signing.ProductionPlace.ToString() -> string!
+override EstSign.Core.Signing.SignatureOptions.Equals(object? obj) -> bool
+override EstSign.Core.Signing.SignatureOptions.GetHashCode() -> int
+override EstSign.Core.Signing.SignatureOptions.ToString() -> string!
+override EstSign.Core.Timestamping.TimestampResult.Equals(object? obj) -> bool
+override EstSign.Core.Timestamping.TimestampResult.GetHashCode() -> int
+override EstSign.Core.Timestamping.TimestampResult.ToString() -> string!
+override EstSign.Core.Validation.SignatureValidationResult.Equals(object? obj) -> bool
+override EstSign.Core.Validation.SignatureValidationResult.GetHashCode() -> int
+override EstSign.Core.Validation.SignatureValidationResult.ToString() -> string!
+override EstSign.Core.Validation.ValidationReport.Equals(object? obj) -> bool
+override EstSign.Core.Validation.ValidationReport.GetHashCode() -> int
+override EstSign.Core.Validation.ValidationReport.ToString() -> string!
+static EstSign.Core.DataFile.operator !=(EstSign.Core.DataFile? left, EstSign.Core.DataFile? right) -> bool
+static EstSign.Core.DataFile.operator ==(EstSign.Core.DataFile? left, EstSign.Core.DataFile? right) -> bool
+static EstSign.Core.Ocsp.OcspCertId.operator !=(EstSign.Core.Ocsp.OcspCertId? left, EstSign.Core.Ocsp.OcspCertId? right) -> bool
+static EstSign.Core.Ocsp.OcspCertId.operator ==(EstSign.Core.Ocsp.OcspCertId? left, EstSign.Core.Ocsp.OcspCertId? right) -> bool
+static EstSign.Core.Ocsp.OcspResponse.operator !=(EstSign.Core.Ocsp.OcspResponse? left, EstSign.Core.Ocsp.OcspResponse? right) -> bool
+static EstSign.Core.Ocsp.OcspResponse.operator ==(EstSign.Core.Ocsp.OcspResponse? left, EstSign.Core.Ocsp.OcspResponse? right) -> bool
+static EstSign.Core.Signing.ProductionPlace.operator !=(EstSign.Core.Signing.ProductionPlace? left, EstSign.Core.Signing.ProductionPlace? right) -> bool
+static EstSign.Core.Signing.ProductionPlace.operator ==(EstSign.Core.Signing.ProductionPlace? left, EstSign.Core.Signing.ProductionPlace? right) -> bool
+static EstSign.Core.Signing.SignatureOptions.operator !=(EstSign.Core.Signing.SignatureOptions? left, EstSign.Core.Signing.SignatureOptions? right) -> bool
+static EstSign.Core.Signing.SignatureOptions.operator ==(EstSign.Core.Signing.SignatureOptions? left, EstSign.Core.Signing.SignatureOptions? right) -> bool
+static EstSign.Core.Timestamping.TimestampResult.operator !=(EstSign.Core.Timestamping.TimestampResult? left, EstSign.Core.Timestamping.TimestampResult? right) -> bool
+static EstSign.Core.Timestamping.TimestampResult.operator ==(EstSign.Core.Timestamping.TimestampResult? left, EstSign.Core.Timestamping.TimestampResult? right) -> bool
+static EstSign.Core.Validation.SignatureValidationResult.operator !=(EstSign.Core.Validation.SignatureValidationResult? left, EstSign.Core.Validation.SignatureValidationResult? right) -> bool
+static EstSign.Core.Validation.SignatureValidationResult.operator ==(EstSign.Core.Validation.SignatureValidationResult? left, EstSign.Core.Validation.SignatureValidationResult? right) -> bool
+static EstSign.Core.Validation.ValidationReport.operator !=(EstSign.Core.Validation.ValidationReport? left, EstSign.Core.Validation.ValidationReport? right) -> bool
+static EstSign.Core.Validation.ValidationReport.operator ==(EstSign.Core.Validation.ValidationReport? left, EstSign.Core.Validation.ValidationReport? right) -> bool

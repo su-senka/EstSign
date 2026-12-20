@@ -1,0 +1,26 @@
+<Project>
+
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Keep these on the line that matches the TFM and move them together. A new advisory fails
+         restore (warnings are errors), so bump the patch when that happens.
+         CanonicalizationRegressionTests covers the two C14N transforms we use. Formats.Asn1 is
+         in-box on net10.0, no package. -->
+    <PackageVersion Include="System.Security.Cryptography.Xml" Version="10.0.16" />
+    <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="10.0.16" />
+
+    <!-- Test only. -->
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageVersion Include="xunit" Version="2.9.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.0" />
+
+    <!-- Fails the build on any public API change that isn't in PublicAPI.*.txt. Needs a Roslyn
+         at least as new as the analyzer, so check global.json if this stops loading (CS9057). -->
+    <PackageVersion Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" Version="5.6.0" />
+  </ItemGroup>
+
+</Project>

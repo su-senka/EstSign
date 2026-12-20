@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <!-- Shared settings live in Directory.Build.props. -->
+        <RootNamespace>EstSign.Siva</RootNamespace>
+        <AssemblyName>EstSign.Siva</AssemblyName>
+        <!-- Keeps the trim/AOT analyzers on, so reflection breaks the build here instead of
+             somebody's AOT publish. -->
+        <IsAotCompatible>true</IsAotCompatible>
+        <Description>A typed REST client for SiVa, Estonia's signature validation service — the independent second opinion for ASiC-E containers created or read with EstSign.NET.</Description>
+        <PackageTags>estonia;eid;siva;validation;asice;xades;digital-signature;esteid</PackageTags>
+        <!-- Per project, not in Directory.Build.props, or every public test class would need doc
+             comments too (CS1591 is an error here). -->
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    </PropertyGroup>
+
+    <!-- No reference to EstSign.Core on purpose. SiVa is the second opinion, and sharing parsing
+         code with the library it checks would make agreement mean less. -->
+
+</Project>
