@@ -4,7 +4,9 @@ All notable changes to this project are documented in this file. The format is b
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.1.0] - Unreleased
+## [Unreleased]
+
+## [0.1.0] - 2026-12-20
 
 First release. Targets `net10.0`; the only dependencies are `System.Security.Cryptography.Xml`
 and `System.Security.Cryptography.Pkcs`.
@@ -43,4 +45,5 @@ and `System.Security.Cryptography.Pkcs`.
   SiVa, which applies Estonia's POLv4 policy.
 - No archive timestamps (LTA), no BDOC-TM creation, no RSASSA-PSS signing, no Web eID.
 
+[Unreleased]: https://github.com/su-senka/EstSign/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/su-senka/EstSign/releases/tag/v0.1.0

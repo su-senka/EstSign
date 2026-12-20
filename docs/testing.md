@@ -157,7 +157,8 @@ runs.
 Pushing a `v*` tag runs `.github/workflows/release.yml`: it checks the tag matches `<Version>` in
 `Directory.Build.props`, builds, tests, packs, pushes to nuget.org through Trusted Publishing (no
 stored API key) and creates the GitHub release. Move `PublicAPI.Unshipped.txt` entries into
-`PublicAPI.Shipped.txt` as part of each release.
+`PublicAPI.Shipped.txt` as part of each release, and bump `PackageValidationBaselineVersion`
+afterwards.
 
 ### Packing locally
 
