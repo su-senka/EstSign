@@ -7,11 +7,26 @@ on:
 
 # Everything the PR workflow skips: a local SiVa built from a pinned tag, and SK's demo
 # Smart-ID/Mobile-ID/TSA/OCSP. The demo calls use SK's public test credentials, but they still
-# only run when the SK_DEMO_OPT_IN secret is set, so forks skip instead of going red.
+# only run when the SK_DEMO_OPT_IN repository variable is set, so forks skip instead of going red.
+# A variable, not a secret: a secret holding "1" masks every 1 in the logs.
 #
 # The tests decide whether to skip (IntegrationFact, SkDemoFact, EndToEndFact), not job-level
 # `if:`s, so skips show up in the test output.
+permissions:
+  contents: read
+
 jobs:
+  # In this repo the demo tests must run. Without this, a missing variable turns them into skips
+  # and the nightly stays green while testing nothing live.
+  opt-in-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: SK_DEMO_OPT_IN is set
+        if: github.repository == 'su-senka/EstSign' && vars.SK_DEMO_OPT_IN == ''
+        run: |
+          echo "::error::Set the SK_DEMO_OPT_IN repository variable to 1 (Settings > Secrets and variables > Actions > Variables)."
+          exit 1
+
   unit-tests:
     runs-on: ubuntu-latest
     steps:
@@ -24,9 +39,10 @@ jobs:
   siva:
     runs-on: ubuntu-latest
     # Only job with both SiVa and SK demo up, so the EndToEndFact tests run here. Comes from
-    # the secret, not a hardcoded 1, so forks still skip them.
+    # the variable, not a hardcoded 1, so forks still skip them.
+    needs: opt-in-check
     env:
-      SK_DEMO_OPT_IN: ${{ secrets.SK_DEMO_OPT_IN }}
+      SK_DEMO_OPT_IN: ${{ vars.SK_DEMO_OPT_IN }}
     steps:
       - uses: actions/checkout@v7
 
@@ -80,9 +96,9 @@ jobs:
     # `if: always()` so we still find out whether SK is up when the SiVa build breaks.
     needs: siva
     if: always()
-    # Skipping is up to SkDemoFact. A job-level `if:` can't read `secrets`.
+    # Skipping is up to SkDemoFact, so skips show up in the test output.
     env:
-      SK_DEMO_OPT_IN: ${{ secrets.SK_DEMO_OPT_IN }}
+      SK_DEMO_OPT_IN: ${{ vars.SK_DEMO_OPT_IN }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v6

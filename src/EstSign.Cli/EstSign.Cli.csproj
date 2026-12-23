@@ -6,8 +6,15 @@
         <RootNamespace>EstSign.Cli</RootNamespace>
         <AssemblyName>estsign</AssemblyName>
 
-        <!-- Sample, not a package. It's here so docs/cli.md can be run as written. -->
-        <IsPackable>false</IsPackable>
+        <!-- Still a sample, but shipped as a .NET tool so people can try the flow without
+             cloning: `dotnet tool install -g EstSign.Cli`. -->
+        <PackAsTool>true</PackAsTool>
+        <ToolCommandName>estsign</ToolCommandName>
+        <PackageId>EstSign.Cli</PackageId>
+        <Description>The estsign command-line sample for EstSign.NET: create Estonian ASiC-E containers, sign them through SK's demo Smart-ID and Mobile-ID services, and validate them offline or with SiVa. Demo environments only.</Description>
+        <PackageTags>estonia;eid;asice;xades;smart-id;mobile-id;siva;digital-signature;cli</PackageTags>
+        <!-- No 0.1.0 on nuget.org to compare against. Drop this after the first release. -->
+        <EnablePackageValidation>false</EnablePackageValidation>
 
         <!-- This is the project we AOT-publish, since it roots the Cryptography.Xml
              canonicalization types through EstSign.Core. -->

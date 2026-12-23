@@ -6,6 +6,9 @@ on:
   push:
     branches: [master]
 
+permissions:
+  contents: read
+
 # Build and offline tests on all three OSes. Nothing here talks to SiVa or SK's services, that's
 # the nightly. Only restore touches the network.
 jobs:
@@ -50,6 +53,11 @@ jobs:
 
       - name: Test
         run: dotnet test EstSign.CI.slnf --configuration Release --no-build --logger "console;verbosity=normal" --logger "trx;LogFileName=test-results.trx"
+
+      # Pack runs package validation against the last release on nuget.org, so a breaking API
+      # change fails here, not when the release tag is pushed.
+      - name: Pack
+        run: dotnet pack EstSign.CI.slnf --configuration Release --no-build --output out
 
       - name: Upload test results
         if: always()

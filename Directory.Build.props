@@ -16,10 +16,11 @@
          so a failed restore is how a new advisory against an unchanged master shows up. -->
   </PropertyGroup>
 
-  <!-- Package metadata for the four shipping packages. Keep Version explicit: the SDK default is
-       1.0.0 and pack won't warn, and a version pushed to nuget.org can't be reused. -->
+  <!-- Package metadata for the four library packages and the EstSign.Cli tool. Keep Version
+       explicit: the SDK default is 1.0.0 and pack won't warn, and a version pushed to nuget.org
+       can't be reused. -->
   <PropertyGroup>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Authors>su-senka</Authors>
     <Copyright>Copyright (c) 2026 su-senka</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
@@ -27,6 +28,7 @@
     <RepositoryUrl>https://github.com/su-senka/EstSign</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
     <!-- Pack compares against the last release on nuget.org and fails on breaking changes. Bump
          the baseline after each release. -->
     <EnablePackageValidation>true</EnablePackageValidation>
@@ -34,9 +36,10 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- Same README in all four packages. PackageReadmeFile only names it, Pack="true" is what
-         puts it in the nupkg. -->
+    <!-- Same README and icon in every package. PackageReadmeFile/PackageIcon only name them,
+         Pack="true" is what puts them in the nupkg. -->
     <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="\" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)docs/images/icon.png" Pack="true" PackagePath="\" Visible="false" />
   </ItemGroup>
 
   <!-- Deterministic builds and symbols. SourceLink is built into the SDK, no package needed. -->

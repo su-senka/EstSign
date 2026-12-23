@@ -1,13 +1,20 @@
 # The `estsign` CLI walkthrough
 
-`src/EstSign.Cli` is a **sample, not a shipped package**. It exists
-so this walkthrough is executable, and so there is one place that shows the whole flow end to end.
+`src/EstSign.Cli` is a **sample**, shipped as the `EstSign.Cli` .NET tool so it can be tried
+without cloning. It exists so this walkthrough is executable, and so there is one place that shows
+the whole flow end to end.
 
 Everything below talks to **demo services**: SK's published demo Smart-ID, Mobile-ID, TSA and
 AIA-OCSP endpoints, plus a locally-run SiVa. Production needs an SK ID Solutions contract.
 
 Every command and every line of output on this page was produced by running it. When the tool
 changes, re-run this page; it should run as written.
+
+```bash
+dotnet tool install --global EstSign.Cli
+```
+
+or, from a clone:
 
 ```bash
 dotnet build src/EstSign.Cli/EstSign.Cli.csproj -c Release
@@ -21,6 +28,14 @@ $ estsign create leping.asice leping.txt
 added  leping.txt  (text/plain)
 wrote  leping.asice
   [exit 0]
+```
+
+`create` will not replace a file that is already there, signed or not:
+
+```console
+$ estsign create leping.asice leping.txt
+estsign: leping.asice already exists. Pass --force to replace it, or use another name.
+  [exit 1]
 ```
 
 ## 2. Sign it with Mobile-ID
