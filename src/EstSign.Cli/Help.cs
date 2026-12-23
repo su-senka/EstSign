@@ -1,3 +1,5 @@
+using System.Reflection;
+
 namespace EstSign.Cli;
 
 internal static class Help
@@ -8,14 +10,16 @@ internal static class Help
             estsign — create, sign and validate Estonian ASiC-E containers.
 
             USAGE
-              estsign create <container.asice> <file>...
+              estsign create <container.asice> <file>... [--force]
               estsign sign <container.asice> --smart-id [--document-number <n>] [--profile b|t|lt]
               estsign sign <container.asice> --mobile-id [--phone <n>] [--id-code <n>] [--profile b|t|lt]
               estsign validate <container.asice>
               estsign siva <container.asice> [--url <base-url>]
+              estsign --help | --version
 
             COMMANDS
-              create     Build an unsigned container from one or more files.
+              create     Build an unsigned container from one or more files. Refuses to replace
+                         an existing file unless --force is given.
               sign       Sign an existing container with a demo Smart-ID or Mobile-ID account.
                          --profile lt (default) adds an RFC 3161 timestamp and an OCSP response,
                          t adds only the timestamp, b adds neither.
@@ -39,6 +43,24 @@ internal static class Help
               SK's published demo Smart-ID/Mobile-ID/TSA/OCSP services and a locally-run SiVa.
               Production endpoints need an SK ID Solutions contract.
             """);
+        return ExitCode.Ok;
+    }
+
+    /// <summary>The package version, e.g. "0.1.1" (any "+commit" suffix is dropped).</summary>
+    public static string Version
+    {
+        get
+        {
+            var informational = typeof(Help).Assembly
+                .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? "unknown";
+            var plus = informational.IndexOf('+', StringComparison.Ordinal);
+            return plus >= 0 ? informational[..plus] : informational;
+        }
+    }
+
+    public static int PrintVersion(TextWriter writer)
+    {
+        writer.WriteLine($"estsign {Version}");
         return ExitCode.Ok;
     }
 }

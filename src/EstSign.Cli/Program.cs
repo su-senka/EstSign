@@ -31,6 +31,7 @@ try
         "validate" => Commands.Validate(parsed),
         "siva" => await Commands.SivaAsync(parsed, httpClient),
         "help" or "h" or "?" => Help.Print(Console.Out),
+        "version" => Help.PrintVersion(Console.Out),
         _ => UnknownCommand(parsed.Command),
     };
 }

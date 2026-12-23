@@ -1,5 +1,9 @@
 # EstSign.NET
 
+[![PR](https://github.com/su-senka/EstSign/actions/workflows/pr.yml/badge.svg)](https://github.com/su-senka/EstSign/actions/workflows/pr.yml)
+[![Nightly](https://github.com/su-senka/EstSign/actions/workflows/nightly.yml/badge.svg)](https://github.com/su-senka/EstSign/actions/workflows/nightly.yml)
+[![NuGet](https://img.shields.io/nuget/v/EstSign.Core.svg)](https://www.nuget.org/packages/EstSign.Core)
+
 Create, sign and validate Estonian **ASiC-E containers with XAdES Baseline LT signatures** — in
 pure managed .NET, with no native libraries and no third-party dependencies.
 
@@ -13,6 +17,32 @@ ship a native binding.
 dotnet add package EstSign.Core
 dotnet add package EstSign.SmartId    # and/or EstSign.MobileId, EstSign.Siva
 ```
+
+## Try it in a minute
+
+The `estsign` tool signs with SK's public demo accounts, so there is nothing to sign up for and no
+phone needed:
+
+```console
+$ dotnet tool install --global EstSign.Cli
+$ estsign create leping.asice leping.txt
+added  leping.txt  (text/plain)
+wrote  leping.asice
+$ estsign sign leping.asice --mobile-id
+DEMO ENVIRONMENT — SK's published test services. Not a real signature.
+Mobile-ID +37269930366 / 51307149560
+signer  MARY ÄNN,O'CONNEŽ-ŠUSLIK TESTNUMBER
+issuer  TEST of SK ID Solutions EID-Q 2021E (via AIA)
+verification code: 7344  <- check this matches what your phone shows
+signed  leping.asice  (1 signature(s), profile LT)
+$ estsign validate leping.asice
+1 signature: 0 passed, 1 indeterminate, 0 failed.
+...
+```
+
+`INDETERMINATE` is the right answer for a good container here; the
+[walkthrough](https://github.com/su-senka/EstSign/blob/master/docs/cli.md) explains why and shows
+SiVa's `TOTAL-PASSED` for the same file.
 
 ## Why this exists
 
@@ -71,7 +101,8 @@ var report = ContainerValidator.Validate(File.OpenRead("leping.asice"));
 Console.WriteLine(report.ToSummaryString());
 ```
 
-There is a command-line sample too — see the [walkthrough](https://github.com/su-senka/EstSign/blob/master/docs/cli.md), which is executable and
+The `estsign` command-line sample (the `EstSign.Cli` .NET tool) shows the whole flow — see the
+[walkthrough](https://github.com/su-senka/EstSign/blob/master/docs/cli.md), which is executable and
 is how the CLI is tested.
 
 ## Packages
@@ -82,6 +113,7 @@ is how the CLI is tested.
 | `EstSign.SmartId` | Smart-ID RP API v3: certificate choice, signature session, polling, verification code |
 | `EstSign.MobileId` | Mobile-ID REST: certificate query, signature session, polling, verification code |
 | `EstSign.Siva` | A thin SiVa REST client returning a typed report |
+| `EstSign.Cli` | The `estsign` .NET tool: a sample of the whole flow against demo services |
 
 Dependencies are two Microsoft packages and nothing else: `System.Security.Cryptography.Xml` and
 `System.Security.Cryptography.Pkcs` (ASN.1 comes from the in-box `System.Formats.Asn1`). No

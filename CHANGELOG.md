@@ -6,6 +6,26 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-23
+
+No library API changes.
+
+### Added
+
+- The `estsign` CLI sample ships as a .NET tool: `dotnet tool install --global EstSign.Cli`.
+- `estsign --version`.
+- `create --force`, to replace an existing file on purpose.
+- Package icon.
+
+### Fixed
+
+- `estsign create` no longer overwrites an existing container. It used to replace a signed
+  container with an unsigned one and exit 0. It now exits 1 unless `--force` is given.
+- `sign` and `create` write to a temporary file and move it into place, so a failure while saving
+  can't leave a truncated container behind.
+- `sign`, `validate` and `siva` report a missing container as `no such file`, exit 4, the same way
+  `create` already did, instead of the runtime's exception message.
+
 ## [0.1.0] - 2026-12-20
 
 First release. Targets `net10.0`; the only dependencies are `System.Security.Cryptography.Xml`
@@ -45,5 +65,6 @@ and `System.Security.Cryptography.Pkcs`.
   SiVa, which applies Estonia's POLv4 policy.
 - No archive timestamps (LTA), no BDOC-TM creation, no RSASSA-PSS signing, no Web eID.
 
-[Unreleased]: https://github.com/su-senka/EstSign/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/su-senka/EstSign/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/su-senka/EstSign/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/su-senka/EstSign/releases/tag/v0.1.0
