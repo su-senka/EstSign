@@ -17,15 +17,24 @@ internal static class Commands
         var containerPath = args.At(0);
         if (containerPath is null || args.Positional.Count < 2)
         {
-            return Usage("create <container.asice> <file>...");
+            return Usage("create <container.asice> <file>... [--force]");
+        }
+
+        // Creating over an existing container used to replace it, signatures and all, with exit
+        // 0. A signed container is the one file here that can't be made again.
+        if (File.Exists(containerPath) && !args.HasFlag("force"))
+        {
+            Console.Error.WriteLine(
+                $"estsign: {containerPath} already exists. Pass --force to replace it, " +
+                "or use another name.");
+            return ExitCode.Usage;
         }
 
         var container = AsiceContainer.Create();
         foreach (var filePath in args.Positional.Skip(1))
         {
-            if (!File.Exists(filePath))
+            if (!RequireFile(filePath))
             {
-                Console.Error.WriteLine($"estsign: no such file: {filePath}");
                 return ExitCode.Failed;
             }
 
@@ -35,8 +44,7 @@ internal static class Commands
             Console.WriteLine($"added  {name}  ({MediaTypeFor(name)})");
         }
 
-        using var output = File.Create(containerPath);
-        container.Save(output);
+        SaveReplacing(container, containerPath);
         Console.WriteLine($"wrote  {containerPath}");
         return ExitCode.Ok;
     }
@@ -47,6 +55,11 @@ internal static class Commands
         if (containerPath is null)
         {
             return Usage("sign <container.asice> --smart-id | --mobile-id [--profile b|t|lt]");
+        }
+
+        if (!RequireFile(containerPath))
+        {
+            return ExitCode.Failed;
         }
 
         var useSmartId = args.HasFlag("smart-id");
@@ -126,10 +139,7 @@ internal static class Commands
             }
         }
 
-        using (var output = File.Create(containerPath))
-        {
-            container.Save(output);
-        }
+        SaveReplacing(container, containerPath);
 
         Console.WriteLine($"signed  {containerPath}  ({container.Signatures.Count} signature(s), profile {profile.ToUpperInvariant()})");
         return ExitCode.Ok;
@@ -141,6 +151,11 @@ internal static class Commands
         if (containerPath is null)
         {
             return Usage("validate <container.asice>");
+        }
+
+        if (!RequireFile(containerPath))
+        {
+            return ExitCode.Failed;
         }
 
         using var input = File.OpenRead(containerPath);
@@ -162,6 +177,11 @@ internal static class Commands
         if (containerPath is null)
         {
             return Usage("siva <container.asice> [--url <base-url>]");
+        }
+
+        if (!RequireFile(containerPath))
+        {
+            return ExitCode.Failed;
         }
 
         var client = new SivaClient(httpClient, args.Value("url"));
@@ -251,6 +271,45 @@ internal static class Commands
                 "The signer certificate's AIA extension names no CA Issuers URI. Use --profile t.");
 
         return X509CertificateLoader.LoadCertificate(await httpClient.GetByteArrayAsync(caIssuerUri));
+    }
+
+    /// <summary>
+    /// Same message for a missing file from every command, rather than the runtime's
+    /// FileNotFoundException text with the absolute path in it.
+    /// </summary>
+    private static bool RequireFile(string path)
+    {
+        if (File.Exists(path))
+        {
+            return true;
+        }
+
+        Console.Error.WriteLine($"estsign: no such file: {path}");
+        return false;
+    }
+
+    /// <summary>
+    /// Writes next to the target and moves it into place. <c>sign</c> rewrites the container it
+    /// read, so a failed Save straight into it would leave a truncated file and lose every
+    /// earlier signature.
+    /// </summary>
+    internal static void SaveReplacing(AsiceContainer container, string path)
+    {
+        var directory = Path.GetDirectoryName(Path.GetFullPath(path))!;
+        var temporary = Path.Combine(directory, $".{Path.GetFileName(path)}.{Guid.NewGuid():N}.tmp");
+        try
+        {
+            using (var output = File.Create(temporary))
+            {
+                container.Save(output);
+            }
+
+            File.Move(temporary, path, overwrite: true);
+        }
+        finally
+        {
+            File.Delete(temporary);
+        }
     }
 
     private static int Usage(string form)
