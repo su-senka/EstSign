@@ -6,7 +6,7 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
-## [0.1.1] - 2026-12-23
+## [0.1.1] - 2026-12-24
 
 No library API changes.
 
